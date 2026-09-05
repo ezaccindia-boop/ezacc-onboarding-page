@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyInvoice — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f7f7f5; --panel: #ffffff; --border: #d9d9d3;
+    --ink: #1c1c1a; --ink-soft: #5b5b54; --indigo: #223a52; --red: #b1493f;
+  }
+  *{ box-sizing: border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; line-height:1.6; padding:48px 20px 80px; }
+  .page{ max-width:680px; margin:0 auto; }
+  .wordmark{ font-family:'IBM Plex Serif',serif; font-weight:600; font-size:1.3rem; color:var(--indigo); margin-bottom:4px; }
+  .wordmark span{ color:var(--red); }
+  .domain-tag{ font-size:0.8rem; color:var(--ink-soft); margin-bottom:28px; }
+  .panel{ background:var(--panel); border:1px solid var(--border); padding:32px 36px; }
+  h1{ font-family:'IBM Plex Serif',serif; font-weight:500; font-size:1.5rem; margin:0 0 6px; }
+  .updated{ font-size:0.82rem; color:var(--ink-soft); margin-bottom:28px; }
+  h2{ font-family:'IBM Plex Serif',serif; font-weight:500; font-size:1.05rem; margin:28px 0 10px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+  p, li{ font-size:0.92rem; color:var(--ink); }
+  ul{ padding-left:20px; }
+  a{ color:var(--indigo); }
+  footer{ margin-top:24px; font-size:0.82rem; color:var(--ink-soft); text-align:center; }
+  .back{ display:inline-block; margin-bottom:20px; font-size:0.85rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wordmark">easy<span>invoice</span></div>
+  <div class="domain-tag">ezaccounts.in</div>
+  <a class="back" href="onboarding.html">&larr; Back to account setup</a>
+
+  <div class="panel">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: September 2026</p>
+
+    <h2>What we collect</h2>
+    <p>When you sign up, we collect your business name, contact person's name and phone number, the email address and WhatsApp number where your supplier invoices arrive, your GSTIN, state, and details about how you run Tally.</p>
+    <p>Once your account is active, we process the invoice documents you receive — their content, including amounts, GSTINs, and party details — in order to extract the information needed to post them into Tally.</p>
+
+    <h2>How your data is used</h2>
+    <p>Your business details are used only to configure and run your automation. Invoice content is used only to extract the fields needed to create the corresponding Tally voucher. We do not use your data for advertising, and we do not sell your data to anyone.</p>
+
+    <h2>Third-party processing</h2>
+    <p>To provide the service, invoice content and related data pass through a small number of third-party providers acting on our behalf:</p>
+    <ul>
+      <li>Anthropic's Claude API — to read and extract structured data from each invoice</li>
+      <li>Google (Gmail, and Google Sheets for logging) — where your invoices arrive by email</li>
+      <li>Meta's WhatsApp Business API — where your invoices arrive by WhatsApp</li>
+      <li>Cloudflare — to securely connect our system to your Tally installation</li>
+    </ul>
+    <p>These providers process data only as needed to deliver the service and are not permitted to use it for their own purposes.</p>
+
+    <h2>What we don't do</h2>
+    <p>Our automation only creates records in your Tally — it never deletes, cancels, or alters existing entries. New customers also start in a review-only period, where nothing posts automatically until you've verified accuracy.</p>
+
+    <h2>Data retention</h2>
+    <p>We retain invoice records and processing logs for as long as your account is active, so you have a history to review. If you close your account, you can request deletion of your data by writing to us, and we will remove it within a reasonable time except where we're required to keep records for legal or accounting reasons.</p>
+
+    <h2>Security</h2>
+    <p>Access to your business's data and Tally connection is limited to what's needed to run your automation. Connections to your Tally installation are made over an encrypted tunnel rather than exposed directly to the internet.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask us at any time what data we hold about your business, request corrections, or request deletion. Write to us at the address below.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes in a way that affects how your data is handled, we'll notify you by email before the change takes effect.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or your data: <a href="mailto:hello@ezaccounts.in">hello@ezaccounts.in</a></p>
+  </div>
+
+  <footer>EasyInvoice — ezaccounts.in</footer>
+</div>
+</body>
+</html>

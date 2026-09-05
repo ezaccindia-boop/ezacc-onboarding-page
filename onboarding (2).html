@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyInvoice — Account setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --bg: #f7f7f5;
+    --panel: #ffffff;
+    --border: #d9d9d3;
+    --border-strong: #b9b9b1;
+    --ink: #1c1c1a;
+    --ink-soft: #5b5b54;
+    --indigo: #223a52;
+    --red: #b1493f;
+    --error: #b1493f;
+    --ok: #2f6b46;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 48px 20px 80px;
+  }
+
+  .page{
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .wordmark{
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.01em;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+  .wordmark span{ color: var(--red); }
+
+  .domain-tag{
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+
+  .panel + .panel{ margin-top: 24px; }
+
+  .panel-header{
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-header h1{
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .panel-header p{
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+
+  .panel-body{
+    padding: 26px 28px 30px;
+  }
+
+  .section-title{
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field{
+    margin-bottom: 20px;
+  }
+  .field:last-child{ margin-bottom: 0; }
+
+  .field label{
+    display: block;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .field .hint{
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field select{
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .field input:focus,
+  .field select:focus{
+    border-color: var(--indigo);
+  }
+  .field input:focus-visible,
+  .field select:focus-visible{
+    outline: 2px solid var(--indigo);
+    outline-offset: 1px;
+  }
+  .field select{
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%235b5b54' stroke-width='1.4' fill='none' fill-rule='evenodd'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 30px;
+  }
+
+  .row2{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 560px){
+    .row2{ grid-template-columns: 1fr; }
+  }
+
+  fieldset{
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+  }
+  fieldset legend{
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding: 0;
+    width: 100%;
+  }
+  .radio-row{
+    display: flex;
+    gap: 12px;
+  }
+  @media (max-width: 480px){
+    .radio-row{ flex-direction: column; }
+  }
+  .radio-option{
+    flex: 1;
+    border: 1px solid var(--border-strong);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .radio-option:has(input:checked){
+    border-color: var(--indigo);
+    background: #f0f3f6;
+  }
+  .radio-option input[type="radio"]{
+    accent-color: var(--indigo);
+  }
+
+  .check-field{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .check-field input{
+    margin-top: 4px;
+    accent-color: var(--indigo);
+  }
+  .check-field label{
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .check-field a{ color: var(--indigo); }
+
+  .error-text{
+    color: var(--error);
+    font-size: 0.78rem;
+    margin-top: 5px;
+    display: none;
+  }
+  .field.invalid .error-text{ display: block; }
+  .field.invalid input,
+  .field.invalid select{ border-color: var(--error); }
+  fieldset.invalid .error-text{ display: block; }
+  fieldset.invalid .radio-option{ border-color: var(--error); }
+
+  .submit-panel{
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  button[type="submit"]{
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--indigo);
+    border: 1px solid var(--indigo);
+    padding: 12px 26px;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover{ background: #1a2d40; }
+  button[type="submit"]:disabled{ opacity: 0.55; cursor: default; }
+  button[type="submit"]:focus-visible{ outline: 2px solid var(--red); outline-offset: 2px; }
+
+  .submit-note{
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .result{
+    display: none;
+    margin: 0 28px 26px;
+    padding: 16px 18px;
+    border: 1px solid var(--ok);
+    background: #f2f7f3;
+  }
+  .result.show{ display: block; }
+  .result.err{
+    border-color: var(--error);
+    background: #f9f1f0;
+  }
+  .result h3{
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: var(--ok);
+    font-size: 1rem;
+  }
+  .result.err h3{ color: var(--error); }
+  .result p{
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  footer{
+    margin-top: 24px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="wordmark">easy<span>invoice</span></div>
+  <div class="domain-tag">ezaccounts.in</div>
+
+  <form id="onboard-form" novalidate>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h1>Account setup</h1>
+        <p>Enter your business details below and we'll get your automation configured.</p>
+      </div>
+
+      <div class="panel-body">
+        <div class="section-title">Business details</div>
+
+        <div class="field" data-field="businessName">
+          <label for="businessName">Business name</label>
+          <input type="text" id="businessName" name="businessName" required autocomplete="organization">
+          <span class="error-text">Enter your business name.</span>
+        </div>
+
+        <div class="row2">
+          <div class="field" data-field="contactName">
+            <label for="contactName">Contact person</label>
+            <input type="text" id="contactName" name="contactName" required autocomplete="name">
+            <span class="error-text">Enter a contact name.</span>
+          </div>
+          <div class="field" data-field="contactPhone">
+            <label for="contactPhone">Contact phone number</label>
+            <input type="tel" id="contactPhone" name="contactPhone" required autocomplete="tel" placeholder="10-digit mobile number">
+            <span class="error-text">Enter a valid phone number.</span>
+          </div>
+        </div>
+
+        <div class="field" data-field="invoiceEmail">
+          <label for="invoiceEmail">Invoice email address
+            <span class="hint">The inbox where supplier invoices currently arrive</span>
+          </label>
+          <input type="email" id="invoiceEmail" name="invoiceEmail" required autocomplete="email">
+          <span class="error-text">Enter a valid email address.</span>
+        </div>
+
+        <div class="field" data-field="whatsappNumber">
+          <label for="whatsappNumber">WhatsApp number
+            <span class="hint">Where invoices come in over WhatsApp, if they do</span>
+          </label>
+          <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="10-digit mobile number">
+        </div>
+
+        <div class="row2">
+          <div class="field" data-field="gstin">
+            <label for="gstin">GSTIN</label>
+            <input type="text" id="gstin" name="gstin" maxlength="15" style="text-transform:uppercase" required placeholder="15-character GSTIN">
+            <span class="error-text">Enter a valid 15-character GSTIN.</span>
+          </div>
+          <div class="field" data-field="state">
+            <label for="state">State</label>
+            <select id="state" name="state" required>
+              <option value="" disabled selected></option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+              <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option>
+              <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option>
+              <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+              <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+              <option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+              <option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+              <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+              <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
+              <option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option>
+              <option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option>
+              <option>Puducherry</option>
+            </select>
+            <span class="error-text">Select your state.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-body">
+        <div class="section-title">Tally setup</div>
+
+        <fieldset data-field="tallySetup">
+          <legend>How do you run Tally?</legend>
+          <div class="radio-row">
+            <label class="radio-option"><input type="radio" name="tallySetup" value="local" required> On a computer at your office</label>
+            <label class="radio-option"><input type="radio" name="tallySetup" value="cloud" required> Hosted / cloud Tally</label>
+          </div>
+          <span class="error-text">Choose one.</span>
+        </fieldset>
+
+        <div class="field" data-field="tallyCompanyName">
+          <label for="tallyCompanyName">Tally company name
+            <span class="hint">The exact company name as it appears inside Tally</span>
+          </label>
+          <input type="text" id="tallyCompanyName" name="tallyCompanyName">
+        </div>
+
+        <div class="field" data-field="invoiceVolume">
+          <label for="invoiceVolume">Invoices per month</label>
+          <select id="invoiceVolume" name="invoiceVolume" required>
+            <option value="" disabled selected></option>
+            <option>50–150</option>
+            <option>150–300</option>
+            <option>300–500</option>
+            <option>500 or more</option>
+          </select>
+          <span class="error-text">Select an estimate.</span>
+        </div>
+
+        <div class="check-field">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">I agree to the <a href="terms.html">service terms</a> and <a href="privacy.html">privacy policy</a>, including the data-handling NDA covering invoice content.</label>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <h3 id="result-title"></h3>
+        <p id="result-body"></p>
+      </div>
+
+      <div class="submit-panel">
+        <button type="submit" id="submit-btn">Submit details</button>
+        <span class="submit-note">We'll set up your account and follow up with next steps.</span>
+      </div>
+    </div>
+
+  </form>
+
+  <footer>
+    Questions? <a href="mailto:hello@ezaccounts.in">hello@ezaccounts.in</a>
+  </footer>
+
+</div>
+
+<script>
+  // Replace this with your n8n onboarding webhook URL, e.g.
+  // "https://your-n8n-host/webhook/onboarding"
+  const WEBHOOK_URL = "";
+
+  const form = document.getElementById('onboard-form');
+  const result = document.getElementById('result');
+  const resultTitle = document.getElementById('result-title');
+  const resultBody = document.getElementById('result-body');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function setInvalid(fieldEl, invalid){
+    fieldEl.classList.toggle('invalid', invalid);
+  }
+
+  function validate(){
+    let ok = true;
+
+    const required = ['businessName','contactName','contactPhone','invoiceEmail','gstin','state','invoiceVolume'];
+    required.forEach(name => {
+      const el = form.elements[name];
+      const wrap = form.querySelector(`[data-field="${name}"]`);
+      const valid = el.value.trim().length > 0;
+      setInvalid(wrap, !valid);
+      if(!valid) ok = false;
+    });
+
+    const phone = form.elements['contactPhone'].value.trim();
+    const phoneWrap = form.querySelector('[data-field="contactPhone"]');
+    const phoneValid = /^[0-9+\-\s]{7,15}$/.test(phone);
+    setInvalid(phoneWrap, !phoneValid);
+    if(!phoneValid) ok = false;
+
+    const email = form.elements['invoiceEmail'].value.trim();
+    const emailWrap = form.querySelector('[data-field="invoiceEmail"]');
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setInvalid(emailWrap, !emailValid);
+    if(!emailValid) ok = false;
+
+    const gstin = form.elements['gstin'].value.trim().toUpperCase();
+    const gstinWrap = form.querySelector('[data-field="gstin"]');
+    const gstinValid = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin);
+    setInvalid(gstinWrap, !gstinValid);
+    if(!gstinValid) ok = false;
+
+    const tallySetup = form.querySelector('input[name="tallySetup"]:checked');
+    const tallyWrap = form.querySelector('[data-field="tallySetup"]');
+    setInvalid(tallyWrap, !tallySetup);
+    if(!tallySetup) ok = false;
+
+    const agree = form.elements['agree'].checked;
+    if(!agree) ok = false;
+
+    return ok;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    result.classList.remove('show','err');
+
+    if(!validate()){
+      const firstInvalid = form.querySelector('.invalid');
+      if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    const payload = {
+      businessName: form.elements['businessName'].value.trim(),
+      contactName: form.elements['contactName'].value.trim(),
+      contactPhone: form.elements['contactPhone'].value.trim(),
+      invoiceEmail: form.elements['invoiceEmail'].value.trim(),
+      whatsappNumber: form.elements['whatsappNumber'].value.trim(),
+      gstin: form.elements['gstin'].value.trim().toUpperCase(),
+      state: form.elements['state'].value,
+      tallySetup: form.querySelector('input[name="tallySetup"]:checked').value,
+      tallyCompanyName: form.elements['tallyCompanyName'].value.trim(),
+      invoiceVolume: form.elements['invoiceVolume'].value,
+      submittedAt: new Date().toISOString()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    try{
+      if(!WEBHOOK_URL){
+        throw new Error('no-webhook');
+      }
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error('bad-response');
+
+      resultTitle.textContent = 'Received.';
+      resultBody.textContent = "We'll follow up at " + payload.invoiceEmail + " with setup steps.";
+      result.classList.add('show');
+      form.reset();
+    } catch(err){
+      resultTitle.textContent = "Couldn't submit automatically.";
+      resultBody.textContent = 'Please email your details to hello@ezaccounts.in and we\'ll set things up manually — sorry for the extra step.';
+      result.classList.add('show','err');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit details';
+    }
+  });
+</script>
+
+</body>
+</html>
