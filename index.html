@@ -7,17 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --bg: #fbfaf7; --ink: #1c1c1a; --ink-soft: #5b5b54;
     --indigo: #223a52; --indigo-deep:#182a3c; --indigo-tint:#e9eef2;
     --red: #b1493f; --red-tint:#f8ece9;
-    --green-tint:#eaf3ec; --sky:#dcecf5; --hill1:#9cc07c; --hill2:#7fab5f;
+    --green-tint:#eaf3ec; --paper:#f4f6f9;
   }
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
   a{ color:var(--indigo); text-decoration:none; }
+  section[id]{ scroll-margin-top:70px; }
   .container{ max-width: 1040px; margin:0 auto; padding: 0 28px; }
 
   header{ background: var(--bg); position: sticky; top:0; z-index: 10; border-bottom: 1px solid rgba(0,0,0,0.06); }
@@ -25,11 +27,12 @@
   .wordmark{ font-family:'IBM Plex Serif',serif; font-weight:600; font-size:1.3rem; color:var(--indigo); }
   .wordmark span{ color:var(--red); }
   .nav-links{ display:flex; align-items:center; gap:30px; }
-  .nav-links a:not(.btn){ font-size:0.9rem; color:var(--ink-soft); font-weight:500; }
-  .nav-links a:not(.btn):hover{ color:var(--ink); }
+  .nav-links a:not(.btn){ font-size:0.9rem; color:var(--ink-soft); font-weight:500; transition:color .15s ease; }
+  .nav-links a:not(.btn):hover{ color:var(--red); }
   @media (max-width: 700px){ .nav-links a:not(.btn){ display:none; } }
 
-  .btn{ display:inline-block; font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:0.92rem; padding:13px 26px; border:none; cursor:pointer; border-radius: 6px; }
+  .btn{ display:inline-block; font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:0.92rem; padding:13px 26px; border:none; cursor:pointer; border-radius: 6px; transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(34,58,82,0.20); }
   a.btn.btn-primary, .btn.btn-primary{ background:var(--indigo); color:#ffffff !important; }
   a.btn.btn-primary:hover{ background:var(--indigo-deep); }
   .btn-on-dark{ background:#ffffff; color:var(--indigo) !important; }
@@ -37,38 +40,53 @@
 
   /* hero */
   .hero{ padding: 60px 0 70px; }
-  .hero-grid{ display:grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items:center; }
+  .hero-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items:center; }
   @media (max-width: 800px){ .hero-grid{ grid-template-columns:1fr; } }
   .eyebrow{ font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--red); margin-bottom:14px; }
   h1{ font-family:'IBM Plex Serif',serif; font-weight:500; font-size:2.6rem; line-height:1.18; margin:0 0 20px; color:var(--ink); }
   @media (max-width:640px){ h1{ font-size:2rem; } }
   .hero p.lede{ font-size:1.08rem; color:var(--ink-soft); margin:0 0 30px; max-width:50ch; }
   .hero-ctas{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .hero-note{ font-size:0.85rem; color:var(--ink-soft); }
 
   /* hero visual: supplier invoice becomes a Tally voucher */
-  .hv{ position:relative; display:flex; flex-direction:column; padding:6px 0; }
-  .hv .doc{ background:#fff; border-radius:14px; box-shadow:0 10px 32px rgba(34,58,82,0.12); overflow:hidden; font-size:0.76rem; }
-  .hv-invoice{ margin-right:10%; transform:rotate(-1.2deg); }
-  .hv-voucher{ margin-left:10%; margin-top:-4px; transform:rotate(1.2deg); background:#fdf8e8 !important; }
-  .hv .doc-head{ display:flex; justify-content:space-between; gap:10px; padding:11px 15px; border-bottom:1px solid rgba(0,0,0,0.07); }
-  .hv .doc-head strong{ font-family:'IBM Plex Serif',serif; font-size:0.95rem; color:var(--indigo); }
-  .hv .meta{ text-align:right; color:var(--ink-soft); font-size:0.72rem; line-height:1.45; }
-  .hv .muted{ color:var(--ink-soft); font-size:0.72rem; }
-  .hv .doc-body{ padding:10px 15px 14px; }
-  .hv .fr{ display:grid; gap:8px; padding:5px 0; border-bottom:1px dashed rgba(0,0,0,0.10); align-items:baseline; }
-  .hv .fr.inv{ grid-template-columns:2.2fr 0.6fr 0.9fr 1.1fr; }
-  .hv .fr.vch{ grid-template-columns:2fr 1fr 1fr; }
+  .hv-wrap{ max-width:440px; margin-left:auto; }
+  .hv{ display:flex; flex-direction:column; }
+  .hv .doc{ position:relative; z-index:1; background:#fff; border-radius:14px; box-shadow:0 10px 28px rgba(34,58,82,0.12); overflow:hidden; font-size:0.74rem; transition:transform .25s ease, box-shadow .25s ease; }
+  .hv .doc:hover{ transform:translateY(-3px) rotate(0deg); box-shadow:0 16px 36px rgba(34,58,82,0.18); }
+  .hv-invoice{ --r:-0.8deg; margin-right:7%; transform:rotate(var(--r)); border-top:3px solid var(--red); animation:rise .7s ease backwards; }
+  .hv-voucher{ --r:0.8deg; margin-left:7%; transform:rotate(var(--r)); background:var(--paper) !important; animation:rise .7s .15s ease backwards; }
+  .hv .doc-head{ display:flex; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid rgba(0,0,0,0.07); }
+  .hv .doc-head strong{ font-family:'IBM Plex Serif',serif; font-size:0.92rem; color:var(--indigo); }
+  .hv .muted{ color:var(--ink-soft); font-size:0.7rem; }
+  .hv .meta{ text-align:right; color:var(--ink-soft); font-size:0.7rem; line-height:1.45; }
+  .hv .inv-no{ color:var(--red); font-weight:600; }
+  .hv .doc-body{ padding:8px 14px 12px; }
+  .hv .fr{ display:grid; gap:8px; padding:4px 6px; margin:0 -6px; border-bottom:1px dashed rgba(0,0,0,0.10); align-items:baseline; transition:background .15s ease; }
+  .hv .fr:not(.head):hover{ background:rgba(177,73,63,0.06); }
+  .hv .fr.inv{ grid-template-columns:2fr 0.6fr 0.9fr 1.1fr; }
+  .hv .fr.vch{ grid-template-columns:1.9fr 1fr 1fr; }
   .hv .fr > span:not(:first-child){ text-align:right; }
-  .hv .fr.head{ font-size:0.64rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); font-weight:600; }
-  .hv .sum{ display:flex; justify-content:space-between; padding:5px 0 0; }
-  .hv .sum.total{ margin-top:7px; padding:7px 9px; background:var(--indigo-tint); border-radius:6px; font-weight:600; color:var(--indigo); }
-  .hv .v-head{ display:flex; justify-content:space-between; gap:10px; background:var(--indigo-deep); color:#fff; padding:9px 15px; font-weight:600; font-size:0.8rem; }
-  .hv .fr.vtotal{ font-weight:600; border-bottom:none; border-top:2px solid rgba(0,0,0,0.25); margin-top:7px; }
-  .hv .posted{ display:inline-block; margin-top:10px; font-size:0.7rem; font-weight:600; color:#2f6b46; background:var(--green-tint); padding:4px 10px; border-radius:20px; }
-  .hv-check{ position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); z-index:2; width:52px; height:52px; border-radius:50%; background:#fff; box-shadow:0 6px 18px rgba(34,58,82,0.20); display:flex; align-items:center; justify-content:center; }
-  .hv-note{ text-align:center; font-size:0.7rem; color:var(--ink-soft); margin-top:12px; }
-  @media (max-width:800px){ .hv-invoice,.hv-voucher{ transform:none; margin-left:0; margin-right:0; } .hv-voucher{ margin-top:14px; } .hv-check{ display:none; } }
+  .hv .fr.head{ font-size:0.62rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); font-weight:600; }
+  .hv .num{ display:inline-block; cursor:default; transform-origin:right center; transition:transform .18s ease, color .18s ease; }
+  .hv .num:hover{ transform:translateY(-2px) scale(1.07); color:var(--red); }
+  .hv .sums{ display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px; margin-top:8px; }
+  .hv .sums > div{ padding:6px 8px; border-radius:6px; background:var(--paper); }
+  .hv .sums small{ display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); font-weight:600; }
+  .hv .sums .num{ font-weight:600; font-size:0.82rem; transform-origin:left center; }
+  .hv .sums .grand{ background:var(--indigo); color:#fff; }
+  .hv .sums .grand small{ color:#c3d0dc; }
+  .hv .sums .grand .num:hover{ color:#fff; }
+  .hv .v-head{ display:flex; justify-content:space-between; gap:10px; background:var(--indigo); color:#fff; padding:8px 14px; font-weight:600; font-size:0.78rem; border-bottom:3px solid var(--red); }
+  .hv .fr.vtotal{ font-weight:600; border-bottom:none; border-top:2px solid var(--indigo); margin-top:6px; padding-top:7px; align-items:center; }
+  .hv .posted{ justify-self:start; font-size:0.64rem; font-weight:600; color:var(--indigo); background:var(--indigo-tint); padding:3px 9px; border-radius:20px; white-space:nowrap; }
+  .hv-check{ position:relative; z-index:2; width:38px; height:38px; margin:-17px auto -17px; border-radius:50%; background:#fff; box-shadow:0 4px 14px rgba(34,58,82,0.22); display:flex; align-items:center; justify-content:center; animation:pop .4s .65s ease backwards; }
+  .hv-note{ text-align:center; font-size:0.68rem; color:var(--ink-soft); margin-top:12px; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px) rotate(var(--r,0deg)); } to{ opacity:1; transform:translateY(0) rotate(var(--r,0deg)); } }
+  @keyframes pop{ from{ opacity:0; transform:scale(0.6); } to{ opacity:1; transform:scale(1); } }
+  @media (max-width:800px){
+    .hv-wrap{ margin:0 auto; }
+    .hv-invoice,.hv-voucher{ --r:0deg; margin-left:0; margin-right:0; }
+  }
 
   section{ padding: 64px 0; }
   .hero{ padding: 60px 0 70px; }
@@ -85,14 +103,16 @@
   .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top: 48px; }
   @media (max-width:700px){ .steps{ grid-template-columns:1fr; } }
   .step{ text-align:center; padding: 8px 14px; }
-  .step-num{ width:38px; height:38px; border-radius:50%; background:var(--indigo); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Serif',serif; font-size:1rem; margin: 0 auto 14px; }
+  .step-num{ width:38px; height:38px; border-radius:50%; background:var(--indigo); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Serif',serif; font-size:1rem; margin: 0 auto 14px; transition:background .2s ease, transform .2s ease; }
+  .step:hover .step-num{ background:var(--red); transform:scale(1.08); }
   .step h3{ font-size:1rem; font-weight:600; margin:0 0 8px; color:var(--ink); }
   .step p{ font-size:0.9rem; color:var(--ink-soft); margin:0; }
 
   /* features */
   .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
   @media (max-width:700px){ .features{ grid-template-columns:1fr; } }
-  .feature{ border-radius:16px; padding:28px 24px; }
+  .feature{ border-radius:16px; padding:28px 24px; transition:transform .22s ease, box-shadow .22s ease; }
+  .feature:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(34,58,82,0.10); }
   .feature.tint-a{ background: var(--indigo-tint); }
   .feature.tint-b{ background: var(--red-tint); }
   .feature.tint-c{ background: var(--green-tint); }
@@ -107,6 +127,8 @@
   th{ font-weight:600; color:var(--ink-soft); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em; background:#faf9f6; }
   td:not(:first-child), th:not(:first-child){ text-align:center; }
   tr:last-child td{ border-bottom:none; }
+  tbody tr{ transition:background .15s ease; }
+  tbody tr:hover td:not(.col-ei){ background:#faf9f6; }
   .col-ei{ background:var(--indigo-tint); font-weight:600; color:var(--indigo); }
   .yes{ color:#2f6b46; font-weight:600; }
   .no{ color:var(--ink-soft); }
@@ -121,10 +143,19 @@
   footer{ padding: 40px 0; }
   .footer-row{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   .footer-links{ display:flex; gap:20px; }
-  .footer-links a{ font-size:0.85rem; color:var(--ink-soft); }
+  .footer-links a{ font-size:0.85rem; color:var(--ink-soft); transition:color .15s ease; }
+  .footer-links a:hover{ color:var(--red); }
   .footer-brand{ font-size:0.85rem; color:var(--ink-soft); }
 
-  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  /* gentle scroll reveal */
+  .js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .js .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation:none !important; transition:none !important; }
+    .js .reveal{ opacity:1; transform:none; }
+  }
 </style>
 </head>
 <body>
@@ -151,37 +182,38 @@
       </div>
     </div>
 
-    <div role="img" aria-label="Example: a supplier invoice becoming a Tally purchase voucher">
-      <div class="hv">
+    <div class="hv-wrap">
+      <div class="hv" role="img" aria-label="Example: a supplier invoice becoming a Tally purchase voucher">
         <div class="doc hv-invoice">
           <div class="doc-head">
             <div><strong>ABC Traders</strong><div class="muted">Supplier invoice</div></div>
-            <div class="meta">INV-2456<br>18-12-2025</div>
+            <div class="meta"><span class="num inv-no">INV-2456</span><br>18-12-2025</div>
           </div>
           <div class="doc-body">
-            <div class="fr inv head"><span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
-            <div class="fr inv"><span>Office Chair</span><span>10</span><span>2,500</span><span>25,000</span></div>
-            <div class="fr inv"><span>Laptop Bag</span><span>5</span><span>1,200</span><span>6,000</span></div>
-            <div class="sum"><span>Subtotal</span><span>31,000</span></div>
-            <div class="sum"><span>GST (18%)</span><span>5,580</span></div>
-            <div class="sum total"><span>Total</span><span>36,580</span></div>
+            <div class="fr inv head"><span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
+            <div class="fr inv"><span>Office Chair</span><span class="num">10</span><span class="num">2,500</span><span class="num">25,000</span></div>
+            <div class="fr inv"><span>Laptop Bag</span><span class="num">5</span><span class="num">1,200</span><span class="num">6,000</span></div>
+            <div class="sums">
+              <div><small>Subtotal</small><span class="num">31,000</span></div>
+              <div><small>GST 18%</small><span class="num">5,580</span></div>
+              <div class="grand"><small>Total</small><span class="num">36,580</span></div>
+            </div>
           </div>
         </div>
 
         <div class="hv-check" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#eaf3ec" stroke="#2f6b46" stroke-width="2"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#2f6b46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#e9eef2" stroke="#223a52" stroke-width="1.8"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#223a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
 
-        <div class="doc voucher hv-voucher">
+        <div class="doc hv-voucher">
           <div class="v-head"><span>Purchase &nbsp; No. 17</span><span>18-Dec-2025</span></div>
           <div class="doc-body">
             <div class="fr vch head"><span>Particulars</span><span>Debit</span><span>Credit</span></div>
-            <div class="fr vch"><span>To <b>ABC Traders</b></span><span></span><span>36,580.00</span></div>
-            <div class="fr vch"><span>By Purchase</span><span>31,000.00</span><span></span></div>
-            <div class="fr vch"><span>By CGST</span><span>2,790.00</span><span></span></div>
-            <div class="fr vch"><span>By SGST</span><span>2,790.00</span><span></span></div>
-            <div class="fr vch vtotal"><span></span><span>36,580.00</span><span>36,580.00</span></div>
-            <span class="posted">&#10003; Posted by EasyInvoice</span>
+            <div class="fr vch"><span>To <b>ABC Traders</b></span><span></span><span class="num">36,580.00</span></div>
+            <div class="fr vch"><span>By Purchase</span><span class="num">31,000.00</span><span></span></div>
+            <div class="fr vch"><span>By CGST</span><span class="num">2,790.00</span><span></span></div>
+            <div class="fr vch"><span>By SGST</span><span class="num">2,790.00</span><span></span></div>
+            <div class="fr vch vtotal"><span class="posted">&#10003; Posted by EasyInvoice</span><span class="num">36,580.00</span><span class="num">36,580.00</span></div>
           </div>
         </div>
       </div>
@@ -191,7 +223,7 @@
 </section>
 
 <section id="how-it-works">
-  <div class="container">
+  <div class="container reveal">
     <div class="section-label">How it works</div>
     <h2>How an invoice files itself</h2>
     <p class="section-lede">From a supplier's email to a posted Tally voucher, and what happens when something needs a second look.</p>
@@ -223,7 +255,7 @@
 </section>
 
 <section>
-  <div class="container">
+  <div class="container reveal">
     <div class="section-label">What you get</div>
     <h2>Built around Tally, not generic scanning</h2>
     <div class="features">
@@ -247,7 +279,7 @@
 </section>
 
 <section id="different">
-  <div class="container">
+  <div class="container reveal">
     <div class="section-label">Why us</div>
     <h2>Where this is different</h2>
     <p class="section-lede">Most invoice tools stop at scanning. Getting the data into your actual books is still left to you.</p>
@@ -299,7 +331,7 @@
 </section>
 
 <section>
-  <div class="demo-section">
+  <div class="demo-section reveal">
     <div class="wordmark">easy<span>invoice</span></div>
     <h2>Book a demo</h2>
     <p>Get 50 invoices processed free while you see it working against your real books. We'll call you to walk through setup.</p>
@@ -317,6 +349,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 
 </body>
 </html>
